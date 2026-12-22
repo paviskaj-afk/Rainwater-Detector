@@ -1,0 +1,20 @@
+int sensorPin = 2;   // rain sensor DO
+int buzzerPin = 8;   // buzzer +
+int ledPin = 13;     // LED +
+
+void setup() {
+  pinMode(sensorPin, INPUT);
+  pinMode(buzzerPin, OUTPUT);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  if (digitalRead(sensorPin) == LOW) {  // water detected
+    digitalWrite(ledPin, HIGH);
+    digitalWrite(buzzerPin, HIGH);
+  } else {                              // no water
+    digitalWrite(ledPin, LOW);
+    digitalWrite(buzzerPin, LOW);
+  }
+  delay(500);
+}
